@@ -1,26 +1,160 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --font-cairo: 'Cairo', system-ui, -apple-system, sans-serif;
+    --color-bg-main: #f8fbff;
+    --color-bg-sub: #eef6ff;
+    --color-primary: #60a5fa;
+    --color-secondary: #a78bfa;
+    --color-accent: #dbeafe;
+    --color-text-dark: #0f172a;
+    --color-text-muted: #475569;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    direction: rtl;
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: var(--font-cairo);
+    background-color: var(--color-bg-main);
+    color: var(--color-text-dark);
+    min-height: 100vh;
+    line-height: 1.8;
+    letter-spacing: normal;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  /* Custom Selection */
+  ::selection {
+    background-color: rgba(96, 165, 250, 0.25);
+    color: #1d4ed8;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-bg-main);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(167, 139, 250, 0.4);
+    border-radius: 9999px;
+    border: 2px solid var(--color-bg-main);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-primary);
+  }
+
+  /* Smooth Typography Enhancements for Arabic */
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--color-text-dark);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  /* Dynamic Background Grid Pattern */
+  .bg-grid-pattern {
+    background-size: 32px 32px;
+    background-image: 
+      linear-gradient(to right, rgba(96, 165, 250, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(96, 165, 250, 0.04) 1px, transparent 1px);
+  }
+
+  /* Advanced Glassmorphism styles */
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.03);
+  }
+
+  .glass-panel-hover {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .glass-panel-hover:hover {
+    background: rgba(255, 255, 255, 0.85);
+    border-color: rgba(96, 165, 250, 0.3);
+    box-shadow: 0 12px 40px 0 rgba(96, 165, 250, 0.08);
+    transform: translateY(-4px);
+  }
+
+  /* Cinematic Gradients text & assets */
+  .text-gradient-primary {
+    background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .bg-gradient-cloud {
+    background: linear-gradient(135deg, #eef6ff 0%, #dbeafe 100%);
+  }
+
+  .bg-gradient-interactive {
+    background: linear-gradient(135deg, #60a5fa 0%, #7c3aed 100%);
+  }
+
+  /* Soft Ambient Blurred Clouds for Aesthetic Backgrounds */
+  .ambient-cloud-blue {
+    filter: blur(100px);
+    background: radial-gradient(circle, rgba(96, 165, 250, 0.25) 0%, transparent 70%);
+  }
+
+  .ambient-cloud-purple {
+    filter: blur(100px);
+    background: radial-gradient(circle, rgba(167, 139, 250, 0.2) 0%, transparent 70%);
+  }
+
+  /* Custom Transitions & Performance Optimization */
+  .smooth-transition {
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 300ms;
+  }
+}
+
+/* Fluid UI Floating and Pulse Animations */
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes pulse-slow {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.05);
+  }
+}
+
+.animate-float-cloud {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 8s ease-in-out infinite;
 }
